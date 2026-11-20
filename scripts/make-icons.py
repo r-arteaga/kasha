@@ -32,8 +32,9 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for size in (192, 512):
         draw(size, 0.92, None).save(OUT / f"icon-{size}.png")
-        # The safe zone is a circle 80% of the side across; the logo's box (446 x 378) fits it at 60% of the side.
-        draw(size, 0.6, PAPER).save(OUT / f"maskable-{size}.png")
+        # The safe zone is a circle 80% of the side across; the logo's drawn pixels fit it at 65% of the side.
+        # Transparent like YouTube's maskable icon, so launchers that allow it show the logo on the wallpaper.
+        draw(size, 0.65, None).save(OUT / f"maskable-{size}.png")
     # iOS rounds the corners itself and wants no transparency.
     draw(180, 0.8, PAPER).save(OUT / "apple-touch-icon.png")
     draw(256, 0.96, None).save(Path("public/favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])

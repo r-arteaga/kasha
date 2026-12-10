@@ -40,6 +40,7 @@ Pegas un texto en el idioma que estudias y lo escuchas con cada palabra marcada 
 
 - **Reconoce el idioma** del texto y lo lee siempre con la misma voz de ese idioma, de mujer o de hombre. La de siempre se elige en Ajustes, y en el inicio puedes cambiarla solo para ese texto.
 - **Pinyin** encima de cada palabra en chino y **romanización** en coreano. Se quita con un botón.
+- **Traducción** debajo de cada frase, al idioma de la app. También se quita con un botón.
 - **Más despacio** con el botón del caracol, sin que la voz se vuelva grave.
 - **Repetir frase**: la misma frase en bucle hasta que te salga.
 - **Pausa para repetir**: después de cada frase se calla el tiempo justo para que la digas tú.
@@ -48,12 +49,11 @@ Pegas un texto en el idioma que estudias y lo escuchas con cada palabra marcada 
 - **Ajustes** a un toque desde cualquier pantalla.
 - **Se instala como una app** (Ajustes → «Instalar Kasha») y abre sin conexión. Para generar audio nuevo sí hace falta internet.
 - **El móvil enseña qué suena** en la pantalla de bloqueo, con el icono de Kasha.
-- **Todo se queda en tu móvil.** No hay cuentas. El texto solo sale del móvil para convertirlo en voz, con las voces de Microsoft Edge.
+- **Todo se queda en tu móvil.** No hay cuentas. El texto solo sale del móvil para convertirlo en voz, con las voces de Microsoft Edge, y para traducirlo, con [MyMemory](https://mymemory.translated.net/), que guarda las frases que recibe.
 - En **español, inglés y ruso**, con tema claro y oscuro.
 
 ## Lo que viene
 
-- **Traducción** debajo de cada frase, con un botón para verla o esconderla.
 - **Pinyin más fiable.** Hoy acierta unas 19 de cada 20 sílabas en frases difíciles. Falla sobre todo en los tonos neutros (学生 es xuésheng, no xuéshēng) y en caracteres que cambian según la frase, como 得 o 地.
 
 ### Ideas para más adelante

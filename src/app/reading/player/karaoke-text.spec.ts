@@ -57,6 +57,38 @@ describe('KaraokeText', () => {
     expect(element.querySelector('.sentence[data-s="1"]')?.textContent).toBe('3、2、1！');
   });
 
+  it('puts each sentence’s translation in a box under it, in the app’s language', () => {
+    const fixture = TestBed.createComponent(KaraokeText);
+    fixture.componentRef.setInput('sentences', [
+      sentence(0, '有牛奶。', ['有', '牛奶']),
+      sentence(1, '你好！', ['你好']),
+      sentence(2, '再见。', ['再见']),
+    ]);
+    fixture.componentRef.setInput('position', { sentence: 0, word: 0 });
+    fixture.componentRef.setInput('locale', 'zh-CN');
+    fixture.componentRef.setInput('translations', [
+      { state: 'done', text: 'Hay leche.' },
+      { state: 'loading' },
+      { state: 'failed' },
+    ]);
+    fixture.componentRef.setInput('translationLang', 'es');
+    fixture.componentRef.setInput('translationNotes', { loading: 'Traduciendo…', failed: 'Sin traducción por ahora' });
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+
+    const boxes = [...element.querySelectorAll('.translation')];
+    expect(boxes.map((box) => box.textContent?.trim())).toEqual(['Hay leche.', 'Traduciendo…', 'Sin traducción por ahora']);
+    expect(boxes.map((box) => box.getAttribute('lang'))).toEqual(['es', null, null]);
+    expect(boxes.map((box) => box.classList.contains('note'))).toEqual([false, true, true]);
+    expect(element.querySelector('.sentence[data-s="0"] + .translation')?.textContent?.trim()).toBe('Hay leche.');
+  });
+
+  it('shows no translation boxes while the translation is hidden', () => {
+    const element = render([sentence(0, '有牛奶。', ['有', '牛奶'])], null);
+
+    expect(element.querySelector('.translation')).toBeNull();
+  });
+
   it('shows the text alone when the readings are hidden', () => {
     const element = render([sentence(0, '有牛奶。', ['有', '牛奶'])], null);
 

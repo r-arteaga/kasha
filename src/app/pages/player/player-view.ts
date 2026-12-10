@@ -7,6 +7,7 @@ import {
   inject,
   input,
   resource,
+  signal,
 } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TuiButton, TuiIcon } from '@taiga-ui/core';
@@ -14,8 +15,15 @@ import { KaraokePlayer } from '../../reading/player/karaoke-player';
 import { KaraokeText } from '../../reading/player/karaoke-text';
 import { SLOW } from '../../reading/player/playback-speed';
 import type { Track } from '../../reading/track';
+import {
+  type SentenceTranslation,
+  SentenceTranslator,
+  translationTarget,
+} from '../../reading/translation/sentence-translator';
+import { ShowTranslation } from '../../reading/translation/show-translation';
 import { ShowReadings } from '../../reading/transliteration/show-readings';
 import { readingKind, wordReadings } from '../../reading/transliteration/word-readings';
+import { AppLanguage } from '../../settings/app-language';
 
 /** From the screen opening to the voice starting, so she can look at the text first. */
 const AUTOPLAY_DELAY_MS = 1000;
@@ -61,7 +69,39 @@ export class PlayerView {
     this.showReadings.on() && this.allReadings.hasValue() ? this.allReadings.value() : null,
   );
 
+  protected readonly showTranslation = inject(ShowTranslation);
+  private readonly translator = inject(SentenceTranslator);
+  private readonly appLanguage = inject(AppLanguage);
+  /** Into the app's language; null when the kasha is already in it, and then there is no switch. */
+  protected readonly translationTarget = computed(() =>
+    translationTarget(this.track().locale, this.appLanguage.lang()),
+  );
+  /** The box under each sentence while the translation shows; null while hidden. */
+  protected readonly translations = signal<SentenceTranslation[] | null>(null);
+
   constructor() {
+    // Asked for only while shown, so a hidden translation spends nothing of the free daily allowance.
+    effect((onCleanup) => {
+      const track = this.track();
+      const to = this.translationTarget();
+      if (!to || !this.showTranslation.on()) {
+        this.translations.set(null);
+        return;
+      }
+      const controller = new AbortController();
+      onCleanup(() => controller.abort());
+      const texts = track.sentences.map((sentence) => sentence.text);
+      this.translations.set(texts.map(() => ({ state: 'loading' })));
+      void this.translator.translateAll(
+        texts,
+        track.locale,
+        to,
+        (index, result) =>
+          this.translations.update((all) => all && all.map((old, i) => (i === index ? result : old))),
+        controller.signal,
+      );
+    });
+
     let timer: ReturnType<typeof setTimeout> | undefined;
     inject(DestroyRef).onDestroy(() => clearTimeout(timer));
     effect(() => {

@@ -12,7 +12,14 @@ import {
 } from '@angular/core';
 import { readingUnits } from '../domain/reading-units';
 import { type Position, type Sentence, sentenceSegments } from '../domain/timeline';
+import type { SentenceTranslation } from '../translation/sentence-translator';
 import type { WordReadings } from '../transliteration/word-readings';
+
+/** What the box under a sentence says while its translation is not there. */
+export interface TranslationNotes {
+  loading: string;
+  failed: string;
+}
 
 interface MarkerBox {
   x: number;
@@ -30,12 +37,13 @@ const NBSP = '\u00a0';
 /**
  * The text being practised. The current sentence is in full contrast and the spoken word sits on a marker that
  * slides from word to word (docs/DESIGN.md §2). Tapping a word asks to play from it. With readings (pinyin,
- * Korean romanization), each word carries its reading above it and the marker stays on the word itself.
+ * Korean romanization), each word carries its reading above it and the marker stays on the word itself. With
+ * translations, each sentence starts its own line and its translation sits in a box under it.
  */
 @Component({
   selector: 'k-karaoke-text',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.with-readings]': 'readings() !== null' },
+  host: { '[class.with-readings]': 'readings() !== null', '[class.with-translations]': 'translations() !== null' },
   template: `
     <div class="marker" aria-hidden="true" [class.visible]="marker()" [style.transform]="markerTransform()"
       [style.width.px]="markerBox().width" [style.height.px]="markerBox().height"></div>
@@ -70,7 +78,8 @@ const NBSP = '\u00a0';
                 } @else {{{ segment.text }}}
               }
             }
-          </span>{{ gap() }}
+          </span>@if (translationOf(sentence.index); as box) {<span class="translation" [class.note]="box.note"
+            [attr.lang]="box.note ? null : translationLang()">{{ box.text }}</span>}{{ gap() }}
         }
       </p>
     }
@@ -87,6 +96,11 @@ export class KaraokeText {
   readonly follow = input(false);
   /** Each word's reading, by sentence and word (pinyin, romanization); null shows the text alone. */
   readonly readings = input<WordReadings | null>(null);
+  /** The translation of each sentence, by sentence; null hides the boxes. */
+  readonly translations = input<readonly SentenceTranslation[] | null>(null);
+  /** The language the translations are in, for the phone's voice and fonts. */
+  readonly translationLang = input('');
+  readonly translationNotes = input<TranslationNotes>({ loading: '', failed: '' });
   readonly wordTap = output<number>();
 
   protected readonly nbsp = NBSP;
@@ -114,6 +128,7 @@ export class KaraokeText {
     afterRenderEffect(() => {
       this.layout();
       this.readings();
+      this.translations();
       const { sentence, word } = this.position();
       const root = this.host.nativeElement;
       const element = root.querySelector<HTMLElement>(`.word[data-s="${sentence}"][data-w="${word}"]`);
@@ -163,6 +178,20 @@ export class KaraokeText {
   protected readingsOf(sentence: Sentence): string[] | null {
     if (sentence.words.length === 0) return null;
     return this.readings()?.[sentence.index] ?? null;
+  }
+
+  protected translationOf(sentence: number): { text: string; note: boolean } | null {
+    const translation = this.translations()?.[sentence];
+    switch (translation?.state) {
+      case 'done':
+        return translation.text ? { text: translation.text, note: false } : null;
+      case 'loading':
+        return { text: this.translationNotes().loading, note: true };
+      case 'failed':
+        return { text: this.translationNotes().failed, note: true };
+      default:
+        return null;
+    }
   }
 
   protected isSpoken(sentence: number, word: number): boolean {

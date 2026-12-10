@@ -40,6 +40,7 @@ Paste a text in the language you're learning and listen with each word lit up as
 
 - **Recognises the language** of the text and always reads it with the same voice for that language, female or male. Your usual one is set in Settings, and on the home screen you can switch it for that text only.
 - **Pinyin** over each Chinese word and **romanization** for Korean. One button hides it.
+- **Translation** under each sentence, into the app's language. One button hides it too.
 - **Slower** with the snail button, without the voice dropping in pitch.
 - **Repeat sentence**: the same sentence on a loop until you get it.
 - **Pause to repeat**: after each sentence it goes quiet just long enough for you to say it.
@@ -48,12 +49,11 @@ Paste a text in the language you're learning and listen with each word lit up as
 - **Settings** one tap away from every screen.
 - **Installs like an app** (Settings → "Install Kasha") and opens offline. Making new audio does need the internet.
 - **Your phone shows what's playing** on the lock screen, with the Kasha icon.
-- **Everything stays on your phone.** No accounts. The text only leaves the phone to be turned into speech, with Microsoft Edge's voices.
+- **Everything stays on your phone.** No accounts. The text only leaves the phone to be turned into speech, with Microsoft Edge's voices, and to be translated, with [MyMemory](https://mymemory.translated.net/), which keeps the sentences it receives.
 - In **Spanish, English and Russian**, with light and dark themes.
 
 ## What's next
 
-- **Translation** under each sentence, with a button to show or hide it.
 - **More reliable pinyin.** Today it gets about 19 syllables in 20 right in hard sentences. It mostly misses neutral tones (学生 is xuésheng, not xuéshēng) and characters whose reading depends on the sentence, like 得 or 地.
 
 ### Ideas for later

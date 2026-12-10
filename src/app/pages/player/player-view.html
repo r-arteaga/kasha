@@ -1,17 +1,31 @@
 <ng-container *transloco="let t">
-  @if (readingKind() && !allReadings.error()) {
+  @if ((readingKind() && !allReadings.error()) || translationTarget()) {
     <!-- Svet's buttons at the top of "Pantalla II": each shows or hides one layer over the text. -->
     <div class="layers">
-      <button
-        type="button"
-        class="layer"
-        [class.on]="showReadings.on()"
-        [attr.aria-pressed]="showReadings.on()"
-        (click)="showReadings.toggle()"
-      >
-        <tui-icon [icon]="showReadings.on() ? '@tui.eye' : '@tui.eye-off'" />
-        {{ t(readingKind() === 'pinyin' ? 'player.pinyin' : 'player.romanization') }}
-      </button>
+      @if (readingKind() && !allReadings.error()) {
+        <button
+          type="button"
+          class="layer"
+          [class.on]="showReadings.on()"
+          [attr.aria-pressed]="showReadings.on()"
+          (click)="showReadings.toggle()"
+        >
+          <tui-icon [icon]="showReadings.on() ? '@tui.eye' : '@tui.eye-off'" />
+          {{ t(readingKind() === 'pinyin' ? 'player.pinyin' : 'player.romanization') }}
+        </button>
+      }
+      @if (translationTarget()) {
+        <button
+          type="button"
+          class="layer"
+          [class.on]="showTranslation.on()"
+          [attr.aria-pressed]="showTranslation.on()"
+          (click)="showTranslation.toggle()"
+        >
+          <tui-icon [icon]="showTranslation.on() ? '@tui.eye' : '@tui.eye-off'" />
+          {{ t('player.translation') }}
+        </button>
+      }
     </div>
   }
   <main class="reading">
@@ -21,6 +35,9 @@
       [locale]="track().locale"
       [follow]="player.playing()"
       [readings]="readings()"
+      [translations]="translations()"
+      [translationLang]="translationTarget() ?? ''"
+      [translationNotes]="{ loading: t('player.translating'), failed: t('player.noTranslation') }"
       (wordTap)="player.tapAt($event)"
     />
   </main>

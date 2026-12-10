@@ -101,3 +101,38 @@
 .base {
   line-height: 1.4;
 }
+
+/* Translations (Svet's example): with them shown, each sentence starts its own line and its translation sits in a
+   quiet box under it, smaller than the text. The current sentence's translation is in full ink, like its text. */
+:host(.with-translations) .sentence {
+  display: block;
+}
+
+.translation {
+  display: block;
+  margin: 0.3em 0 0.9em;
+  padding: 0.45em 0.75em;
+  border-radius: 0.6rem;
+  background: var(--k-surface);
+  color: var(--k-ink-muted);
+  font-size: 0.72em;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  transition: color 200ms ease-out;
+}
+
+.sentence.current + .translation {
+  color: var(--k-ink);
+}
+
+/* "Traduciendo…" and the failure note: fainter, so they never read as the translation. */
+.translation.note,
+.sentence.current + .translation.note {
+  color: color-mix(in srgb, var(--k-ink-muted) 65%, var(--k-paper));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .translation {
+    transition: none;
+  }
+}

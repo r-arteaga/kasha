@@ -188,3 +188,62 @@
   height: 4rem;
   border-radius: 50%;
 }
+
+/* "Pantalla III": the literal meaning of the words of the sentence being read, between the text and the dock. */
+.literal {
+  flex: none;
+  max-height: 38%;
+  overflow-y: auto;
+  padding: 0.625rem var(--k-gutter) 0.75rem;
+  background: var(--k-surface);
+  border-top: 1px solid var(--k-line);
+}
+
+.literal-table {
+  width: 100%;
+  max-width: 38rem;
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+.literal-table th,
+.literal-table td {
+  padding: 0.3125rem 0;
+  border-bottom: 1px solid var(--k-line);
+  vertical-align: baseline;
+  text-align: left;
+}
+
+.literal-table tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.literal-table th {
+  width: 34%;
+  padding-right: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.literal-pinyin {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--k-ink-muted);
+}
+
+.literal-table td {
+  color: var(--k-ink);
+}
+
+/* The English meaning shown while its translation into her language is on its way. */
+.literal-table td.pending {
+  color: var(--k-ink-muted);
+}
+
+.literal-note {
+  margin: 0;
+  text-align: center;
+  color: var(--k-ink-muted);
+}

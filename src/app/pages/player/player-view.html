@@ -1,5 +1,5 @@
 <ng-container *transloco="let t">
-  @if ((readingKind() && !allReadings.error()) || translationTarget()) {
+  @if ((readingKind() && !allReadings.error()) || translationTarget() || literalAvailable()) {
     <!-- Svet's buttons at the top of "Pantalla II": each shows or hides one layer over the text. -->
     <div class="layers">
       @if (readingKind() && !allReadings.error()) {
@@ -26,6 +26,18 @@
           {{ t('player.translation') }}
         </button>
       }
+      @if (literalAvailable()) {
+        <button
+          type="button"
+          class="layer"
+          [class.on]="showLiteral.on()"
+          [attr.aria-pressed]="showLiteral.on()"
+          (click)="showLiteral.toggle()"
+        >
+          <tui-icon [icon]="showLiteral.on() ? '@tui.eye' : '@tui.eye-off'" />
+          {{ t('player.literal') }}
+        </button>
+      }
     </div>
   }
   <main class="reading">
@@ -41,6 +53,33 @@
       (wordTap)="player.tapAt($event)"
     />
   </main>
+
+  @if (showLiteral.on() && literalAvailable()) {
+    <!-- Svet's "Pantalla III": the literal meaning of each word of the sentence being read, in the order of the text. -->
+    <section class="literal" [attr.aria-label]="t('player.literalTitle')">
+      @if (dictionary.error()) {
+        <p class="literal-note">{{ t('player.noLiteral') }}</p>
+      } @else if (!dictionary.hasValue()) {
+        <p class="literal-note">{{ t('player.loadingLiteral') }}</p>
+      } @else {
+        <table class="literal-table">
+          <tbody>
+            @for (row of literalRows(); track $index) {
+              <tr>
+                <th scope="row" lang="zh">
+                  <span class="literal-pinyin" aria-hidden="true">{{ row.pinyin }}</span>
+                  {{ row.text }}
+                </th>
+                <td [class.pending]="!row.translated && appLang() !== 'en'" [attr.lang]="row.translated ? appLang() : 'en'">
+                  {{ row.meaning ?? '—' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </section>
+  }
 
   <footer class="dock">
     @if (player.turn(); as turn) {

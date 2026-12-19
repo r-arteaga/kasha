@@ -13,7 +13,8 @@
     "test:functions": "vitest run --config vitest.functions.config.mts",
     "check": "npm run test && npm run test:functions && npm run build",
     "icons": "uv run --with resvg-py --with pillow scripts/make-icons.py && npm run icons:stamp",
-    "icons:stamp": "node scripts/icon-version.mts"
+    "icons:stamp": "node scripts/icon-version.mts",
+    "dict": "node scripts/build-cedict.mts"
   },
   "private": true,
   "license": "MIT",

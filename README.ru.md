@@ -66,4 +66,4 @@
 
 ---
 
-<sub>Хотите заглянуть в код? Всё техническое — в [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (на английском). Открытый код под лицензией [MIT](LICENSE).</sub>
+<sub>Хотите заглянуть в код? Всё техническое — в [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (на английском). Открытый код под лицензией [MIT](LICENSE). Пословные значения китайских слов взяты из [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), © её авторы, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); сокращённая копия в `public/dict/` распространяется под той же лицензией.</sub>

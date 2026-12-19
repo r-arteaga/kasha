@@ -70,4 +70,4 @@ Si quieres alguna antes, dínoslo.
 
 ---
 
-<sub>¿Vas a tocar el código? Todo lo técnico está en [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (en inglés). Código abierto con licencia [MIT](LICENSE).</sub>
+<sub>¿Vas a tocar el código? Todo lo técnico está en [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (en inglés). Código abierto con licencia [MIT](LICENSE). Los significados palabra por palabra del chino vienen de [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), © sus colaboradores, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); la copia recortada de `public/dict/` se comparte con la misma licencia.</sub>

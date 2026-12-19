@@ -20,6 +20,8 @@ import {
   SentenceTranslator,
   translationTarget,
 } from '../../reading/translation/sentence-translator';
+import { literalWords, loadDictionary } from '../../reading/translation/literal-gloss';
+import { ShowLiteral } from '../../reading/translation/show-literal';
 import { ShowTranslation } from '../../reading/translation/show-translation';
 import { ShowReadings } from '../../reading/transliteration/show-readings';
 import { readingKind, wordReadings } from '../../reading/transliteration/word-readings';
@@ -79,7 +81,52 @@ export class PlayerView {
   /** The box under each sentence while the translation shows; null while hidden. */
   protected readonly translations = signal<SentenceTranslation[] | null>(null);
 
+  protected readonly showLiteral = inject(ShowLiteral);
+  protected readonly appLang = this.appLanguage.lang;
+  /** The literal panel is for Chinese, the language whose words the dictionary glosses. */
+  protected readonly literalAvailable = computed(() => this.readingKind() === 'pinyin');
+  /** Loaded only when the panel opens, and kept by the service worker for the next time (and offline). */
+  protected readonly dictionary = resource({
+    params: () => (this.literalAvailable() && this.showLiteral.on() ? true : undefined),
+    loader: () => loadDictionary(),
+  });
+  /** The words of the sentence being read, each with its dictionary meaning in English. */
+  protected readonly literal = computed(() => {
+    if (!this.showLiteral.on() || !this.dictionary.hasValue()) return null;
+    const sentence = this.track().sentences[this.player.position().sentence];
+    if (!sentence) return null;
+    const readings = this.allReadings.hasValue() ? this.allReadings.value()?.[sentence.index] : null;
+    return literalWords(sentence, readings ?? null, this.dictionary.value());
+  });
+  /** The English meanings put into the app's language as they arrive; until then the English shows. */
+  private readonly glossTranslations = signal<ReadonlyMap<string, string>>(new Map());
+  protected readonly literalRows = computed(() =>
+    (this.literal() ?? []).map((word) => ({
+      ...word,
+      meaning: word.gloss === null ? null : (this.glossTranslations().get(word.gloss) ?? word.gloss),
+      translated: word.gloss !== null && this.glossTranslations().has(word.gloss),
+    })),
+  );
+
   constructor() {
+    effect((onCleanup) => {
+      const to = this.appLanguage.lang();
+      const glosses = [...new Set((this.literal() ?? []).flatMap((word) => (word.gloss ? [word.gloss] : [])))];
+      if (to === 'en' || glosses.length === 0) return;
+      const controller = new AbortController();
+      onCleanup(() => controller.abort());
+      void this.translator.translateAll(
+        glosses,
+        'en',
+        to,
+        (index, result) => {
+          if (result.state !== 'done' || !result.text) return;
+          this.glossTranslations.update((all) => new Map(all).set(glosses[index], result.text));
+        },
+        controller.signal,
+      );
+    });
+
     // Asked for only while shown, so a hidden translation spends nothing of the free daily allowance.
     effect((onCleanup) => {
       const track = this.track();

@@ -70,4 +70,4 @@ If you want one of these sooner, tell us.
 
 ---
 
-<sub>Going to touch the code? Everything technical is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Open source under the [MIT](LICENSE) licence.</sub>
+<sub>Going to touch the code? Everything technical is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Open source under the [MIT](LICENSE) licence. The word-by-word meanings of Chinese come from [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), © its contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); the trimmed copy in `public/dict/` is shared under the same licence.</sub>

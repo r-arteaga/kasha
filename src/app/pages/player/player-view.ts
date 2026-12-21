@@ -90,10 +90,12 @@ export class PlayerView {
     params: () => (this.literalAvailable() && this.showLiteral.on() ? true : undefined),
     loader: () => loadDictionary(),
   });
+  /** Only the sentence number: `position()` changes with every lit word, and the words below must not be rebuilt (and their translations aborted) each time. */
+  private readonly literalSentence = computed(() => this.player.position().sentence);
   /** The words of the sentence being read, each with its dictionary meaning in English. */
   protected readonly literal = computed(() => {
     if (!this.showLiteral.on() || !this.dictionary.hasValue()) return null;
-    const sentence = this.track().sentences[this.player.position().sentence];
+    const sentence = this.track().sentences[this.literalSentence()];
     if (!sentence) return null;
     const readings = this.allReadings.hasValue() ? this.allReadings.value()?.[sentence.index] : null;
     return literalWords(sentence, readings ?? null, this.dictionary.value());
